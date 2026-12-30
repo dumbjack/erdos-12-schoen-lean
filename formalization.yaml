@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: Erdős Problem 12 (Schoen's Pairwise-Coprime Upper Bound)
+  description: Lean 4 formalization of Schoen's O(N^(2/3)) infinitely-often upper
+    bound for pairwise coprime good sets in Erdős Problem 12 via a self-contained
+    Gallagher large sieve.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11B75
+  - 11N35
+sources:
+- title: On a problem of Erdős and Sárközy
+  authors:
+  - Tomasz Schoen
+  location: Journal of Combinatorial Theory, Series A, 94(1):191-195 (2001), DOI 10.1006/jcta.2000.3142
+  type: paper
+  relationship: formalizes
+  note: Proves that if A ⊆ ℕ has no distinct a, b, c with a ∣ (b + c) and b, c > a,
+    and all elements of A are pairwise coprime, then |A ∩ {1, ..., N}| ≪ N^(2/3)
+    for infinitely many N.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/12.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/53841f2d323f80ce0df7791e2462271084acc89e/FormalConjectures/ErdosProblems/12.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): Erdos12.erdos_12.variants.schoen.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/53841f2d323f80ce0df7791e2462271084acc89e/FormalConjectures/ErdosProblems/12.lean
+  relationship: adapts
+  note: Adapted Erdos12.erdos_12.variants.schoen from upstream commit 53841f2d323f80ce0df7791e2462271084acc89e.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos12.erdos_12.variants.schoen from
+    google-deepmind/formal-conjectures (0 sorry in Solution.lean; Challenge.lean intentionally
+    retains the sorry placeholder for comparator statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria,
+    coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon
+    generated and refined the Lean formalization and assisted with verification under
+    human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: Erdos12
+  statements:
+  - name: erdos_12.variants.schoen
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/12.lean at
+      commit 53841f2d323f80ce0df7791e2462271084acc89e.
